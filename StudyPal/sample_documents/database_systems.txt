@@ -1,0 +1,11 @@
+Database Systems Study Notes
+
+Normalization
+Normalization organizes database tables to reduce redundant data and improve data integrity.
+First Normal Form (1NF) requires atomic values and a unique primary key.
+Second Normal Form (2NF) requires 1NF and removal of partial dependencies.
+Third Normal Form (3NF) requires 2NF and removal of transitive dependencies.
+
+Transactions
+A transaction is a logical unit of work that must execute completely or not at all.
+ACID properties are Atomicity, Consistency, Isolation, and Durability.

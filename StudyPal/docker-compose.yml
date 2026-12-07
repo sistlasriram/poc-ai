@@ -1,0 +1,32 @@
+services:
+  studypal:
+    build: .
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    environment:
+      STUDYPAL_DATABASE_URL: sqlite:///./data/studypal.db
+      STUDYPAL_UPLOAD_DIR: /app/uploads
+      STUDYPAL_CHROMA_DIR: /app/chroma_db
+      STUDYPAL_SECRET: ${STUDYPAL_SECRET:-change-this-secret}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      STUDYPAL_OLLAMA_BASE_URL: ${STUDYPAL_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      STUDYPAL_DEFAULT_LLM_PROVIDER: ${STUDYPAL_DEFAULT_LLM_PROVIDER:-ollama}
+      STUDYPAL_DEFAULT_LLM_MODEL: ${STUDYPAL_DEFAULT_LLM_MODEL:-gemma2:2b}
+      STUDYPAL_API_URL: http://localhost:8000
+    volumes:
+      - studypal_data:/app/data
+      - studypal_uploads:/app/uploads
+      - studypal_chroma:/app/chroma_db
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  studypal_data:
+  studypal_uploads:
+  studypal_chroma:

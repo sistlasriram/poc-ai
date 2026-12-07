@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: studypal
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      sh -c 'uvicorn backend.main:app --host 127.0.0.1 --port 8000 &
+      exec streamlit run frontend/app.py --server.address=0.0.0.0
+      --server.port "$PORT" --server.headless=true
+      --browser.gatherUsageStats=false'
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: STUDYPAL_SECRET
+        generateValue: true
+      - key: STUDYPAL_API_URL
+        value: http://127.0.0.1:8000
+      - key: STUDYPAL_DATABASE_URL
+        value: sqlite:////tmp/studypal.db
+      - key: STUDYPAL_UPLOAD_DIR
+        value: /tmp/studypal-uploads
+      - key: STUDYPAL_CHROMA_DIR
+        value: /tmp/studypal-chroma
+      - key: STUDYPAL_DEFAULT_LLM_PROVIDER
+        value: groq
+      - key: STUDYPAL_DEFAULT_LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_API_KEY
+        sync: false
