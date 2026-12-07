@@ -71,12 +71,12 @@ Open http://localhost:8501. Persistent SQLite, uploads, and ChromaDB data are st
 
 ## Deploy to Render
 
-The root `render.yaml` deploys the FastAPI backend and Streamlit frontend as one Render web service. It uses Groq for hosted AI; Ollama on your local computer is not reachable from Render.
+The `StudyPal/render.yaml` Blueprint deploys the FastAPI backend and Streamlit frontend as one Render web service. It uses Groq for hosted AI; Ollama on your local computer is not reachable from Render.
 
 1. Push this project folder to a GitHub repository.
 2. In Render, choose **New → Blueprint**, connect the repository, and select its branch.
 3. When prompted, provide `GROQ_API_KEY` as a secret in Render. Do not commit the key or paste it into source files.
-4. Deploy the Blueprint and open the generated `studypal.onrender.com` URL.
+4. Deploy the Blueprint and open the generated `.onrender.com` URL shown in Render.
 
 This Blueprint uses Render's free instance for a preview. Free instances sleep when idle and have ephemeral storage: uploaded documents, chat history, SQLite data, and ChromaDB vectors can be lost when the service sleeps or redeploys. For persistent real-world use, upgrade the service and attach persistent storage before accepting student uploads.
 
