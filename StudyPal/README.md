@@ -34,7 +34,8 @@ Open http://localhost:8501.
 Default administrator:
 
 - Email: `admin@studypal.example.com`
-- Password: `Admin@123`
+- Local password: `Admin@123` (change it for any shared deployment).
+- Render generates `STUDYPAL_ADMIN_PASSWORD`; find it in the service's Environment settings.
 
 ## Provider configuration
 

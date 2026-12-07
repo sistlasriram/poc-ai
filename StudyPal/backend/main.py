@@ -55,7 +55,7 @@ def startup_seed():
             db.add(User(
                 name="StudyPal Admin",
                 email="admin@studypal.example.com",
-                password_hash=hash_password("Admin@123"),
+                password_hash=hash_password(settings.admin_password),
                 role="admin",
             ))
             db.commit()

@@ -3,6 +3,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     secret: str = "development-only-change-me"
+    admin_password: str = "Admin@123"
     database_url: str = "sqlite:///./studypal.db"
     upload_dir: str = "./uploads"
     chroma_dir: str = "./chroma_db"
